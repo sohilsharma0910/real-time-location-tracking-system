@@ -7,7 +7,7 @@ if (navigator.geolocation) {
       socket.emit("send-location", { latitude, longitude });
     },
     (error) => {
-      console.error("Geolocation error:", error.message);
+      handleGeolocationError(error);
     },
     {
       enableHighAccuracy: true,
@@ -15,6 +15,25 @@ if (navigator.geolocation) {
       timeout: 2500,
     }
   );
+} else {
+  alert("Geolocation is not supported by your browser.");
+}
+
+function handleGeolocationError(error) {
+  switch (error.code) {
+    case error.PERMISSION_DENIED:
+      alert("Location access is denied. Please allow location services to use this feature.");
+      break;
+    case error.POSITION_UNAVAILABLE:
+      alert("Location information is unavailable.");
+      break;
+    case error.TIMEOUT:
+      alert("The request to get your location timed out.");
+      break;
+    default:
+      alert("An unknown error occurred while trying to access your location.");
+      break;
+  }
 }
 
 const map = L.map("map").setView([0, 0], 10);
